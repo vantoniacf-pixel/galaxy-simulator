@@ -540,7 +540,7 @@ html.embed body { background: var(--space); }
         <div class="cols">
           <div>
             <h3>Unidades (G = 1)</h3>
-            <p>Masa en M☉, largo en pc, velocidad en 65.8 m/s y tiempo en 14.9 Myr. La simulación avanza 3000 pasos de 1 Myr (3 Gyr en total) con un integrador <strong>leapfrog</strong> (kick-drift-kick) y guarda una imagen cada 10 Myr. El <strong>error de energía</strong> del panel es cuánto cambió, como máximo, la energía de la órbita de los halos respecto de su energía potencial inicial: mientras más chico, más confiable el cálculo.</p>
+            <p>Masa en M☉, largo en pc, velocidad en 65.6 m/s y tiempo en 14.9 Myr. La simulación avanza 3000 pasos de 1 Myr (3 Gyr en total) con un integrador <strong>leapfrog</strong> (kick-drift-kick) y guarda una imagen cada 10 Myr. El <strong>error de energía</strong> del panel es cuánto cambió, como máximo, la energía de la órbita de los halos respecto de su energía potencial inicial: mientras más chico, más confiable el cálculo.</p>
           </div>
           <div>
             <h3>Potencial de Plummer</h3>
@@ -571,7 +571,7 @@ html.embed body { background: var(--space); }
         <div class="cols">
           <div>
             <h3>Units (G = 1)</h3>
-            <p>Mass in M☉, length in pc, velocity in units of 65.8 m/s and time in units of 14.9 Myr. The simulation advances 3000 steps of 1 Myr (3 Gyr in total) with a <strong>leapfrog</strong> (kick-drift-kick) integrator and stores a snapshot every 10 Myr. The <strong>energy error</strong> in the panel is the largest change in the orbital energy of the halos relative to their initial potential energy: the smaller it is, the more reliable the calculation.</p>
+            <p>Mass in M☉, length in pc, velocity in units of 65.6 m/s and time in units of 14.9 Myr. The simulation advances 3000 steps of 1 Myr (3 Gyr in total) with a <strong>leapfrog</strong> (kick-drift-kick) integrator and stores a snapshot every 10 Myr. The <strong>energy error</strong> in the panel is the largest change in the orbital energy of the halos relative to their initial potential energy: the smaller it is, the more reliable the calculation.</p>
           </div>
           <div>
             <h3>Plummer potential</h3>
@@ -744,10 +744,10 @@ html.embed body { background: var(--space); }
 
 <script>
 //nucleo fisico: condiciones iniciales + integrador
-//unidades G=1: masa Msol, largo pc, velocidad 65.8 m/s, tiempo 14.9 Myr
+//unidades G=1: masa Msol, largo pc, velocidad 65.58 m/s, tiempo 14.9 Myr
 const PHYS = {
   G: 1.0,
-  vsim: 65.8,     //m/s
+  vsim: 65.58,    //m/s, sqrt(G Msol/pc) con G = 4.301e-3 pc (km/s)^2/Msol
   tsim: 14.9,     //Myr
   a: 15000.0,     //pc, largo de escala de plummer de un halo de masa Mref
   Mref: 1e11,     //Msol

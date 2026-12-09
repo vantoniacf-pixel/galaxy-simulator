@@ -7,4 +7,4 @@ Aquí van los códigos originales de la tesina, para compararlos con la web:
 
 Todavía no están en el repositorio: cópialos a esta carpeta y haz commit.
 
-La web ya no coincide con ellos. Las tres diferencias están en `CLAUDE.md`, en la sección "Diferencias con los códigos de referencia".
+La web ya no coincide con ellos. Las diferencias están en `CLAUDE.md`, en la sección "Diferencias con los códigos de referencia".

@@ -30,7 +30,7 @@ Simulador interactivo de choques de galaxias (N-cuerpos restringido) que corre e
 ## Modelo físico (estado actual)
 
 - N-cuerpos restringido (Toomre y Toomre 1972): dos halos de Plummer se atraen entre sí; las estrellas son partículas de prueba que sienten a los dos halos.
-- Unidades con G = 1: masa en M☉, largo en pc, velocidad en 65.8 m/s, tiempo en 14.9 Myr.
+- Unidades con G = 1: masa en M☉, largo en pc, velocidad en 65.58 m/s (√(G M☉/pc)), tiempo en 14.9 Myr.
 - M₁ = 10¹¹ M☉, M₂ = q·M₁. Largo de escala de Plummer de cada halo: a = 15 kpc·√(M/10¹¹ M☉), igual que escala el radio del disco (el borde del disco queda siempre en r = 2a/3). Velocidad circular en el borde: 86 km/s (q = 1), 72 (q = 0.5), 48 (q = 0.1).
 - Fuerza sobre las estrellas: cada halo con su propio a. Fuerza entre halos: Plummer con ε² = (a₁² + a₂²)/2, simétrica (acción = reacción); con masas iguales es el a común. Es una aproximación de masa puntual suavizada, no la interacción exacta de dos esferas extendidas.
 - Centro de masa: los halos parten con momento total cero y las estrellas no entran en esa cuenta (son partículas de prueba). El centro de masa de los halos no se mueve.
