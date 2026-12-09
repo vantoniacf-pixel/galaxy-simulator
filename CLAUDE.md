@@ -2,16 +2,6 @@
 
 Simulador interactivo de choques de galaxias (N-cuerpos restringido) que corre en el navegador. Es la tesina de Licenciatura en Astrofísica de Valentina Cortés Flores (UTFSM), guiada por el profesor Rory Smith. Público: divulgación, sala de clases y ciencia ciudadana.
 
-## Cómo trabajar
-
-- Responde en español, directo y breve.
-- **Cada vez que cambies algo, di por qué y explica la física que hay detrás.**
-- Mantén lo que ya funciona; cambios incrementales.
-- La física correcta va antes que lo visual.
-- Si un cambio toca la física, dilo explícitamente y muestra el antes y el después con números.
-- Antes de entregar un cambio de interfaz, abre `index.html` en un navegador (Playwright), saca capturas en escritorio y celular y revísalas.
-- Corre `node pruebas/fisica.js` después de cualquier cambio en el núcleo físico. Si cambias la física a propósito, actualiza los valores esperados de la prueba y dilo.
-
 ## Ramas y publicación
 
 - `main` es la página pública (GitHub Pages: https://vantoniacf-pixel.github.io/galaxy-simulator/) y está incrustada en https://www.universoinmersivo.cl/actividades/simulando-colisiones-de-galaxias. **No hagas push ni merge a `main` sin que Valentina lo pida.**

@@ -23,7 +23,7 @@ Los iframes y scripts en bloques de código requieren que el sitio esté en el p
 - `main` es la página pública: lo que se sube ahí aparece en GitHub Pages y en Universo Inmersivo. El trabajo se hace en ramas.
 - `node pruebas/fisica.js` revisa la física (energía, velocidad de escape, orientación del disco, ejemplos).
 - `referencia/` es para `galmerg.f` y el generador de condiciones iniciales.
-- `CLAUDE.md` resume el modelo físico, las reglas de trabajo y lo pendiente.
+- `CLAUDE.md` resume el modelo físico, las diferencias con los códigos de referencia y lo pendiente.
 
 ## Actualizar la página pública
 
