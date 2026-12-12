@@ -378,6 +378,45 @@ html.embed .presets { margin-top: 0; }
 html.embed .lab { padding-top: 12px; }
 html.embed .sim { margin-top: 0; }
 html.embed body { background: var(--space); }
+
+/*desafio: recrea una galaxia real*/
+.reto { margin-top: 14px; max-width: 520px; }
+.chip-reto { border-color: var(--gold); }
+.chip-reto[aria-expanded="true"] { background: var(--gold); color: var(--ink-dark); }
+.retocard { margin-top: 10px; background: var(--card); border: 1px solid var(--card-line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 10px; }
+.retohead { display: grid; gap: 6px; }
+.retohead .cap { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--ink-soft); }
+.retohead select { font: 700 14px var(--f-body); color: var(--ink-dark); background: var(--pill); border: 0; border-radius: 999px; padding: 7px 12px; width: 100%; }
+.retobody { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; align-items: start; }
+.retoimgwrap { display: block; width: 140px; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--screen); border: 1px solid var(--card-line); }
+.retoimgwrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.retotxt p { margin: 0 0 6px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.retotxt .hintp { color: var(--ink); }
+.retotxt .gzm { font-size: 12px; color: var(--ink-mute); }
+.reto .credit { margin: 0; font-size: 11px; color: var(--ink-mute); }
+.reto .credit a, .retoerr a { color: var(--ink-soft); }
+.retoerr { margin: 0; font-size: 13px; color: var(--gold); }
+.retoctl { display: flex; flex-wrap: wrap; gap: 8px; }
+.retoctl .pbtn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
+.retoov { display: grid; gap: 4px; }
+.retoov .orow { display: grid; grid-template-columns: 90px minmax(0, 1fr) 48px; gap: 8px; align-items: center; font-size: 13px; }
+.retoov output { font-variant-numeric: tabular-nums; text-align: right; font-weight: 700; }
+.retoov .ochk { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 4px; flex-wrap: wrap; }
+.retoov .ofine { font-size: 11px; color: var(--ink-mute); margin: 2px 0 0; }
+.retolink { display: grid; gap: 4px; }
+.retolink input { width: 100%; font: 600 12px var(--f-mono); color: var(--ink-dark); background: var(--pill); border: 0; border-radius: 8px; padding: 6px 8px; }
+.retolink span { font-size: 12px; color: var(--gold); }
+.retocustom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 6px; align-items: end; border-top: 1px dashed var(--card-line); padding-top: 10px; }
+.retocustom .retoknown { grid-column: 1 / -1; }
+.retocustom .ttl { grid-column: 1 / -1; font-size: 12px; color: var(--gold); font-weight: 700; }
+.retocustom label { font-size: 11px; color: var(--ink-soft); display: grid; gap: 2px; }
+.retocustom input { width: 100%; font: 600 13px var(--f-mono); color: var(--ink-dark); background: var(--pill); border: 0; border-radius: 8px; padding: 5px 6px; }
+.retooverlay { position: absolute; left: 50%; top: 50%; max-width: none; pointer-events: none; mix-blend-mode: screen; z-index: 0; transform-origin: 50% 50%; outline: 1px dashed rgba(255, 255, 255, 0.5); outline-offset: -1px; }
+.retoknown { margin: 0; font-size: 12px; }
+.retoknown.ok { color: var(--vtan); }
+.retoknown.warn { color: var(--gold); }
+.sim.ovmove canvas { cursor: move; }
+@media (max-width: 480px) { .retobody { grid-template-columns: 96px minmax(0, 1fr); } .retoimgwrap { width: 96px; } .retocustom { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -414,6 +453,52 @@ html.embed body { background: var(--space); }
           <button type="button" class="chip" data-preset="stream" aria-pressed="false" data-i18n="exStream">Enana y corriente</button>
         </div>
         <p class="pnote" id="presetNote" hidden aria-live="polite"></p>
+      </div>
+      <div class="reto" id="reto">
+        <button type="button" class="chip chip-reto" id="retoOpen" aria-expanded="false" aria-controls="retoCard">★ <span data-i18n="retoChip">Desafío de la semana</span>: <span id="retoWeek"></span></button>
+        <div class="retocard" id="retoCard" hidden>
+          <div class="retohead">
+            <label for="retoSel" class="cap" data-i18n="retoCap">Recrea una galaxia real</label>
+            <select id="retoSel"></select>
+          </div>
+          <div class="retobody">
+            <a class="retoimgwrap" id="retoView" target="_blank" rel="noopener" data-i18n-title="retoViewTitle" title="Abrir en el visor de Legacy Surveys"><img id="retoImg" alt="" width="512" height="512"></a>
+            <div class="retotxt">
+              <p id="retoWhat"></p>
+              <p id="retoHint" class="hintp"></p>
+              <p id="retoGzm" class="gzm" hidden></p>
+            </div>
+          </div>
+          <p class="retoerr" id="retoErr" hidden></p>
+          <p class="credit"><span data-i18n="retoCredit">Imagen:</span> <a href="https://www.legacysurvey.org/" target="_blank" rel="noopener">Legacy Surveys / D. Lang (Perimeter Institute)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+          <div class="retoctl">
+            <button type="button" class="pbtn" id="retoOver" aria-pressed="false" data-i18n="retoOver">Superponer en la simulación</button>
+            <button type="button" class="pbtn ghost" id="retoShare" data-i18n="retoShare">Compartir mi recreación</button>
+          </div>
+          <div class="retoov" id="retoOvCtl" hidden>
+            <div class="orow"><label for="ovOp" data-i18n="ovOp">Opacidad</label><input class="line" type="range" id="ovOp" min="0.1" max="1" step="0.05" value="0.9"><output id="ovOp_o">0.90</output></div>
+            <div class="orow"><label for="ovSize" data-i18n="ovSize">Tamaño</label><input class="line" type="range" id="ovSize" min="0.2" max="4" step="0.05" value="1"><output id="ovSize_o">1.00</output></div>
+            <div class="orow"><label for="ovBr" data-i18n="ovBr">Brillo</label><input class="line" type="range" id="ovBr" min="1" max="6" step="0.1" value="3"><output id="ovBr_o">3.0</output></div>
+            <div class="orow"><label for="ovRot" data-i18n="ovRot">Giro</label><input class="line" type="range" id="ovRot" min="0" max="360" step="1" value="0"><output id="ovRot_o">0°</output></div>
+            <div class="ochk">
+              <label><input type="checkbox" id="ovMove"> <span data-i18n="ovMove">Mover la imagen con el mouse (rueda: tamaño)</span></label>
+              <button type="button" class="pbtn ghost" id="ovReset" data-i18n="ovReset">Centrar</button>
+            </div>
+            <p class="ofine" data-i18n="ovFine">La imagen superpuesta no sale en las capturas ni en las grabaciones.</p>
+          </div>
+          <div class="retolink" id="retoLinkRow" hidden>
+            <input id="retoLink" readonly data-i18n-aria="retoLinkAria" aria-label="Enlace a tu recreación">
+            <span id="retoLinkMsg" aria-live="polite"></span>
+          </div>
+          <div class="retocustom" id="retoCustom" hidden>
+            <div class="ttl" data-i18n="retoTest">Modo prueba: cargar cualquier sistema</div>
+            <label>RA <input id="cuRa" placeholder="12:46:10.2"></label>
+            <label>Dec <input id="cuDec" placeholder="+30:43:52.7"></label>
+            <label><span data-i18n="retoFov">Campo [′]</span> <input id="cuFov" placeholder="4" inputmode="decimal"></label>
+            <button type="button" class="pbtn" id="cuLoad" data-i18n="load">Cargar</button>
+            <p class="retoknown" id="cuKnown" hidden></p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -465,6 +550,7 @@ html.embed body { background: var(--space); }
 
     <div class="sim" id="sim">
       <canvas id="view" data-i18n-aria="viewAria" aria-label="Vista de la simulación. Arrastra para rotar, rueda o pellizco para acercar."></canvas>
+      <img id="retoOverlay" class="retooverlay" alt="" hidden>
       <div class="views" role="group" data-i18n-aria="viewsAria" aria-label="Vista">
         <button type="button" data-view="xy" aria-pressed="true">XY</button>
         <button type="button" data-view="xz" aria-pressed="false">XZ</button>
@@ -997,6 +1083,13 @@ if (typeof module !== "undefined") module.exports = { PHYS, makeICs, stepOnce, o
       footer: "Simulador de galaxias · N-cuerpos restringido con halos de Plummer",
       dlSaved: "Guardado: {0}", dlCancel: "Descarga cancelada", dlWait: "Espera un momento e inténtalo de nuevo", dlBig: "El archivo es muy grande; graba un trozo más corto", dlFail: "No se pudo descargar aquí", dling: "Descargando {0}", imgFail: "No se pudo crear la imagen",
       fileTag: "simulador-galaxias",
+      retoChip: "Desafío de la semana", ovBr: "Brillo", ovLoading: "Cargando la imagen real…", ovFail: "No se pudo cargar la imagen real. Revisa tu conexión e inténtalo de nuevo.", cuKnown: "Sistema conocido: {0}.", cuUnknown: "No está en la lista de sistemas conocidos: revisa en el visor que sea un par en interacción.", retoCap: "Recrea una galaxia real", retoViewTitle: "Abrir en el visor de Legacy Surveys", retoCredit: "Imagen:",
+      retoOver: "Superponer en la simulación", retoShare: "Compartir mi recreación", ovOp: "Opacidad", ovSize: "Tamaño", ovRot: "Giro",
+      ovMove: "Mover la imagen con el mouse (rueda: tamaño)", ovReset: "Centrar", ovFine: "La imagen superpuesta no sale en las capturas ni en las grabaciones.",
+      retoLinkAria: "Enlace a tu recreación", retoTest: "Modo prueba: cargar cualquier sistema", retoFov: "Campo [′]", retoUntested: "por probar", retoHintLbl: "Pista:",
+      retoGzm: "Galaxy Zoo: Mergers: MR = {0}, pericentro {1} kpc, hace {2} Myr (su MR puede ser la inversa de q).",
+      retoErr: "No se pudo cargar la imagen: el catastro puede no cubrir esa zona, o tu conexión no permite imágenes externas.", retoErrLink: "Abrir en el visor",
+      retoCopied: "Enlace copiado.", retoCopyHand: "Copia el enlace a mano.", retoBadCoords: "Revisa RA y Dec (hh:mm:ss, ±dd:mm:ss o grados) y el campo (0–60′).",
       dlVid: "Descargar {0} ({1} MB)", noVid: "Video no disponible en este navegador", dlGif: "Descargar GIF ({0} MB)", noGif: "GIF no disponible",
       dur: "Duración: {0} s.", webm: " Tu navegador no graba MP4, así que el video sale en WebM (se abre en Chrome, Firefox o VLC).", gifCut: " El GIF guarda solo los primeros {0} s para que no quede tan pesado."
     },
@@ -1046,6 +1139,13 @@ if (typeof module !== "undefined") module.exports = { PHYS, makeICs, stepOnce, o
       footer: "Galaxy simulator · Restricted N-body with Plummer halos",
       dlSaved: "Saved: {0}", dlCancel: "Download cancelled", dlWait: "Wait a moment and try again", dlBig: "The file is too large; record a shorter clip", dlFail: "Could not download here", dling: "Downloading {0}", imgFail: "Could not create the image",
       fileTag: "galaxy-simulator",
+      retoChip: "Challenge of the week", ovBr: "Brightness", ovLoading: "Loading the real image…", ovFail: "The real image could not be loaded. Check your connection and try again.", cuKnown: "Known system: {0}.", cuUnknown: "Not in the list of known systems: check in the viewer that it is an interacting pair.", retoCap: "Recreate a real galaxy", retoViewTitle: "Open in the Legacy Surveys viewer", retoCredit: "Image:",
+      retoOver: "Overlay on the simulation", retoShare: "Share my recreation", ovOp: "Opacity", ovSize: "Size", ovRot: "Rotation",
+      ovMove: "Move the image with the mouse (wheel: size)", ovReset: "Centre", ovFine: "The overlaid image is not included in screenshots or recordings.",
+      retoLinkAria: "Link to your recreation", retoTest: "Test mode: load any system", retoFov: "Field [′]", retoUntested: "untested", retoHintLbl: "Hint:",
+      retoGzm: "Galaxy Zoo: Mergers: MR = {0}, pericentre {1} kpc, {2} Myr ago (their MR may be the inverse of q).",
+      retoErr: "The image could not be loaded: the survey may not cover that area, or your connection does not allow external images.", retoErrLink: "Open in the viewer",
+      retoCopied: "Link copied.", retoCopyHand: "Copy the link by hand.", retoBadCoords: "Check RA and Dec (hh:mm:ss, ±dd:mm:ss or degrees) and the field (0–60′).",
       dlVid: "Download {0} ({1} MB)", noVid: "Video not available in this browser", dlGif: "Download GIF ({0} MB)", noGif: "GIF not available",
       dur: "Length: {0} s.", webm: " Your browser cannot record MP4, so the video is saved as WebM (it opens in Chrome, Firefox or VLC).", gifCut: " The GIF keeps only the first {0} s so the file does not get too heavy."
     }
@@ -1081,7 +1181,7 @@ if (typeof module !== "undefined") module.exports = { PHYS, makeICs, stepOnce, o
     $("tRec").setAttribute("aria-label", rec ? t("recStop") : t("recAria"));
     $("tFull").setAttribute("aria-label", isExpanded() ? t("fullOff") : t("fullAria"));
     if (ic) $("vescOut").innerHTML = t("vesc", (ic.vesc * KMS).toFixed(0));
-    paintSwatches(); renderPresetNote();
+    paintSwatches(); renderPresetNote(); fillRetoSel(); renderReto();
     if (ic) { updateStats(); drawChart(); render(); }
   }
   function setLang(l) {
@@ -1654,6 +1754,7 @@ if (typeof module !== "undefined") module.exports = { PHYS, makeICs, stepOnce, o
       const [a, b] = [...ptrs.values()];
       cam.zoom = Math.max(0.3, Math.min(8, zoom0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch0));
     } else {
+      if (ov.on && ov.move) { ov.dx += e.clientX - prev[0]; ov.dy += e.clientY - prev[1]; placeOverlay(); return; }
       //giro libre en 360: la inclinacion ya no tiene tope; si la vista queda de cabeza, el arrastre horizontal se invierte para que se sienta natural
       const flip = Math.cos(cam.pitch * Math.PI / 180) < 0 ? -1 : 1;
       cam.yaw = (cam.yaw + flip * (e.clientX - prev[0]) * 0.4) % 360;
@@ -1664,7 +1765,7 @@ if (typeof module !== "undefined") module.exports = { PHYS, makeICs, stepOnce, o
   });
   const up = e => ptrs.delete(e.pointerId);
   view.addEventListener("pointerup", up); view.addEventListener("pointercancel", up);
-  view.addEventListener("wheel", e => { e.preventDefault(); cam.zoom = Math.max(0.3, Math.min(8, cam.zoom * Math.exp(-e.deltaY * 0.0015))); render(); }, { passive: false });
+  view.addEventListener("wheel", e => { e.preventDefault(); if (ov.on && ov.move) { ov.size = Math.max(0.2, Math.min(4, ov.size * Math.exp(-e.deltaY * 0.0015))); syncOvUI(); placeOverlay(); return; } cam.zoom = Math.max(0.3, Math.min(8, cam.zoom * Math.exp(-e.deltaY * 0.0015))); render(); }, { passive: false });
   view.addEventListener("dblclick", () => { cam.zoom = 1; setView("xy"); });
 
   //clic en el grafico
@@ -1897,13 +1998,254 @@ if (typeof module !== "undefined") module.exports = { PHYS, makeICs, stepOnce, o
     else if (e.key === "ArrowLeft") { e.preventDefault(); showCard(wi - 1); }
   });
 
+  //---------- desafio: recrea una galaxia real ----------
+  //MODO_PRUEBA = true: muestra todos los sistemas, los datos de Galaxy Zoo: Mergers y un cargador de coordenadas.
+  //En el sitio publico va en false y solo aparecen los sistemas con listo: true.
+  const MODO_PRUEBA = false;
+  const PUBLIC_URL = "https://vantoniacf-pixel.github.io/galaxy-simulator/";
+  //ra, dec en J2000; fov = campo de la imagen en minutos de arco (aproximado, ajustalo al probar)
+  //gzm: mejor ajuste de Galaxy Zoo: Mergers (Holincheck et al. 2016, tabla 4): MR, r_min [kpc], t_min [Myr]
+  const TARGETS = [
+    { id: "ratones", listo: true, ra: "12:46:10.2", dec: "+30:43:52.7", fov: 4, gzm: { mr: 0.597, rmin: 16.0, tmin: 430 },
+      name: { es: "Los Ratones (NGC 4676, Arp 242)", en: "The Mice (NGC 4676, Arp 242)" },
+      what: { es: "Dos galaxias parecidas, cada una con una cola larga y casi recta.", en: "Two similar galaxies, each with a long, almost straight tail." },
+      hint: { es: "Dos colas largas: los dos discos prógrados y masas parecidas. Busca un instante poco después del primer pericentro.", en: "Two long tails: both discs prograde and similar masses. Look shortly after the first pericentre." } },
+    { id: "antenas", listo: true, ra: "12:01:53.0", dec: "-18:52:00.8", fov: 16, gzm: { mr: 0.758, rmin: 1.6, tmin: 55 },
+      name: { es: "Galaxias Antena (NGC 4038/39, Arp 244)", en: "Antennae Galaxies (NGC 4038/39, Arp 244)" },
+      what: { es: "Dos núcleos muy juntos y dos colas largas y curvas.", en: "Two nuclei very close together and two long, curved tails." },
+      hint: { es: "Parte del ejemplo «Galaxias Antena» y prueba otros ángulos de vista (3D) hasta que las colas se parezcan.", en: "Start from the “Antennae Galaxies” example and try other viewing angles (3D) until the tails match." } },
+    { id: "m51", listo: true, ra: "13:29:52.7", dec: "+47:11:43", fov: 13,
+      name: { es: "Galaxia del Remolino (M51)", en: "Whirlpool Galaxy (M51)" },
+      what: { es: "Una espiral grande unida por un puente a una compañera más pequeña (NGC 5195).", en: "A large spiral joined by a bridge to a smaller companion (NGC 5195)." },
+      hint: { es: "Compañera más chica (q bajo) que pasó por el borde del disco grande en sentido prógrado. Los brazos de M51 son en parte autogravitantes, algo que el modelo no tiene: fíjate en el puente.", en: "A smaller companion (low q) that passed the edge of the large disc in the prograde sense. M51's arms are partly self-gravitating, which the model lacks: focus on the bridge." } },
+    { id: "renacuajo", listo: true, ra: "16:06:03.9", dec: "+55:25:32", fov: 5,
+      name: { es: "Galaxia Renacuajo (Arp 188)", en: "Tadpole Galaxy (Arp 188)" },
+      what: { es: "Una espiral con una sola cola larguísima, como un renacuajo.", en: "A spiral with a single, very long tail, like a tadpole." },
+      hint: { es: "Un intruso pequeño (q cerca de 0,1) pasó cerca en sentido prógrado para la galaxia grande.", en: "A small intruder (q near 0.1) passed close by, prograde for the large galaxy." } },
+    { id: "rueda", listo: true, ra: "00:37:41.1", dec: "-33:42:59", fov: 3,
+      name: { es: "Rueda de Carro (ESO 350-40)", en: "Cartwheel Galaxy (ESO 350-40)" },
+      what: { es: "Un gran anillo con un núcleo en el centro.", en: "A large ring with a nucleus at the centre." },
+      hint: { es: "Choque frontal por el centro: velocidad tangencial 0 y un intruso pequeño. Parte del ejemplo «Galaxia anillo» y baja q.", en: "A head-on collision through the centre: tangential velocity 0 and a small intruder. Start from the “Ring galaxy” example and lower q." } },
+    { id: "arp295", listo: true, ra: "23:41:54.1", dec: "-03:38:28", fov: 7,
+      name: { es: "Arp 295", en: "Arp 295" },
+      what: { es: "Dos galaxias separadas, unidas por un puente muy largo, y una cola hacia el otro lado.", en: "Two separated galaxies joined by a very long bridge, with a tail on the other side." },
+      hint: { es: "El puente y la cola salen de la misma galaxia, así que su disco es prógrado. Ya se alejaron: busca un instante bastante después del pericentro.", en: "The bridge and the tail come from the same galaxy, so its disc is prograde. They have already moved apart: look well after pericentre." } },
+    { id: "arp240", listo: true, ra: "13:39:52.8", dec: "+00:50:23.4", fov: 4, gzm: { mr: 1.167, rmin: 81.4, tmin: 249 },
+      name: { es: "Arp 240 (NGC 5257/8)", en: "Arp 240 (NGC 5257/8)" },
+      what: { es: "Dos espirales de tamaño parecido, separadas y unidas por un puente tenue.", en: "Two spirals of similar size, apart and joined by a faint bridge." },
+      hint: { es: "Masas parecidas y una órbita amplia: el pericentro fue hace un tiempo.", en: "Similar masses and a wide orbit: pericentre was a while ago." } },
+    { id: "arp273", listo: true, ra: "02:21:28.6", dec: "+39:22:31.0", fov: 3.5, gzm: { mr: 2.004, rmin: 37.8, tmin: 284 },
+      name: { es: "Arp 273 (la Rosa)", en: "Arp 273 (the Rose)" },
+      what: { es: "Una espiral grande, deformada como una rosa, y una compañera más chica vista casi de canto.", en: "A large spiral, distorted like a rose, and a smaller companion seen almost edge-on." },
+      hint: { es: "Compañera más chica con el disco muy inclinado (ángulo xz cerca de 90°).", en: "A smaller companion with a steeply tilted disc (xz angle near 90°)." } },
+    { id: "arp148", listo: true, ra: "11:03:54.2", dec: "+40:50:57.7", fov: 1.5, gzm: { mr: 0.388, rmin: 8.5, tmin: 38 },
+      name: { es: "Arp 148 (Objeto de Mayall)", en: "Arp 148 (Mayall's Object)" },
+      what: { es: "Un anillo con una cola que sale de él, como un signo de exclamación.", en: "A ring with a tail coming out of it, like an exclamation mark." },
+      hint: { es: "Choque casi frontal, pero no exactamente por el centro. Es de los difíciles.", en: "An almost head-on collision, but not exactly through the centre. One of the hard ones." } },
+    { id: "arp87", listo: true, ra: "11:40:44.0", dec: "+22:25:45.9", fov: 3, gzm: { mr: 0.868, rmin: 11.1, tmin: 329 },
+      name: { es: "Arp 87 (NGC 3808)", en: "Arp 87 (NGC 3808)" },
+      what: { es: "Una espiral grande con un puente de estrellas hacia una compañera vista de canto.", en: "A large spiral with a bridge of stars to a companion seen edge-on." },
+      hint: { es: "Disco de la compañera de canto (xz cerca de 90°) y la grande prógrada.", en: "Companion disc edge-on (xz near 90°) and the large one prograde." } },
+    { id: "ngc2207", listo: true, ra: "06:16:25.0", dec: "-21:22:27", fov: 6,
+      name: { es: "NGC 2207 e IC 2163", en: "NGC 2207 and IC 2163" },
+      what: { es: "Dos espirales superpuestas; la más chica (IC 2163) estirada en forma de ojo.", en: "Two overlapping spirals; the smaller one (IC 2163) stretched into an eye shape." },
+      hint: { es: "Un paso rasante, prógrado para la galaxia chica. Míralo poco después del pericentro.", en: "A grazing passage, prograde for the small galaxy. Look shortly after pericentre." } },
+    { id: "pinguino", listo: true, ra: "09:37:44.0", dec: "+02:45:36.5", fov: 2.5, gzm: { mr: 0.712, rmin: 8.9, tmin: 78 },
+      name: { es: "Arp 142 (el Pingüino)", en: "Arp 142 (the Penguin)" },
+      what: { es: "Una espiral muy deformada (el pingüino) junto a una elíptica (el huevo).", en: "A heavily distorted spiral (the penguin) next to an elliptical (the egg)." },
+      hint: { es: "La compañera es elíptica y el simulador solo tiene discos: aproxímala con un disco chico y muy inclinado. Difícil.", en: "The companion is an elliptical and the simulator only has discs: approximate it with a small, steeply tilted disc. Hard." } }
+  ];
+  //sistemas conocidos para el cargador del modo prueba: los 62 de Galaxy Zoo: Mergers (Holincheck et al. 2016, tabla 1) + los de TARGETS
+  const GZM_LIST = "Arp 240|13:39:52.8|+00:50:23.4;Arp 290|02:03:49.7|+14:44:19.1;Arp 142|09:37:44.0|+02:45:36.5;Arp 318|02:09:24.5|-10:08:09.6;Arp 256|00:18:50.1|-10:21:41.9;UGC 11751|21:28:59.4|+11:22:55.1;Arp 104|13:32:10.2|+62:46:02.4;Double Ring, Heart|15:53:08.6|+54:08:50.4;Arp 285|09:24:02.9|+49:12:14.1;Arp 214|11:32:35.4|+53:04:00.0;NGC 4320|12:22:57.7|+10:32:52.8;UGC 7905|12:43:49.4|+54:54:16.4;Arp 255|09:53:08.9|+07:51:58.2;Arp 82|08:11:13.5|+25:12:23.8;Arp 239|13:41:39.3|+55:40:14.6;Arp 199|14:17:02.5|+36:34:16.6;Arp 57|13:16:47.5|+14:25:39.7;Pair 18|13:44:50.3|+13:55:16.9;Arp 247|08:23:34.0|+21:20:50.3;Arp 241|14:37:50.4|+30:28:59.5;Arp 313|11:57:36.5|+32:16:39.8;Arp 107|10:52:14.8|+30:03:28.4;Arp 294|11:39:42.4|+31:54:33.4;Arp 172|16:05:33.1|+17:36:04.6;Arp 302|14:57:00.6|+24:37:03.3;Arp 242|12:46:10.2|+30:43:52.7;Arp 72|15:46:58.2|+17:53:04.4;Arp 101|16:04:31.7|+14:49:08.9;Arp 58|08:31:57.6|+19:12:40.5;Arp 105|11:11:12.9|+28:42:42.4;Arp 97|12:05:45.4|+31:03:31.0;Arp 305|11:58:45.6|+27:27:07.4;Arp 106|12:15:35.8|+28:10:39.8;NGC 2802/3|09:16:41.4|+18:57:49.4;Arp 301|11:09:51.4|+24:15:41.8;Arp 89|08:42:39.9|+14:17:08.3;Arp 87|11:40:44.0|+22:25:45.9;Arp 191|11:07:20.8|+18:25:58.6;Arp 237|09:27:43.4|+12:17:14.1;Arp 181|10:28:16.7|+79:49:24.5;Arp 238|13:15:31.1|+62:07:45.1;MCG +09-20-082|12:04:39.5|+52:57:25.9;Arp 297|14:45:19.6|+38:43:52.5;NGC 5753/5|14:45:18.9|+38:48:20.6;Arp 173|14:51:29.3|+09:20:05.4;Arp 84|13:58:37.9|+37:25:28.9;UGC 10650|17:00:06.8|+23:07:53.6;Arp 112|00:01:26.7|+31:26:00.2;Arp 274|14:35:08.7|+05:21:31.7;Arp 146|00:06:44.7|-06:38:13.0;Arp 143|07:46:52.9|+39:01:55.6;Arp 70|01:23:28.3|+30:47:04.0;Arp 218|15:53:36.8|+18:36:34.6;Violin Clef|01:03:51.4|+03:23:01.8;Arp 148|11:03:54.2|+40:50:57.7;CGCG 436-030|01:20:02.8|+14:21:43.4;Arp 272|16:05:23.4|+17:45:25.9;ESO 77-14|23:21:04.6|-69:12:47.4;NGC 5331|13:52:16.2|+02:06:01.2;NGC 6786|19:10:53.9|+73:24:37.0;Arp 273|02:21:28.6|+39:22:31.0;Arp 244|12:01:53.0|-18:52:00.8".split(";").map(r => { const [n, ra, dec] = r.split("|"); return { n: n + " (Galaxy Zoo: Mergers)", ra, dec }; });
+  function knownNear(ra, dec) {
+    const a = sexa(ra, true) * Math.PI / 180, d = sexa(dec, false) * Math.PI / 180;
+    let best = null, bd = 1e9;
+    for (const k of GZM_LIST.concat(TARGETS.map(T => ({ n: T.name[lang], ra: T.ra, dec: T.dec })))) {
+      const a2 = sexa(k.ra, true) * Math.PI / 180, d2 = sexa(k.dec, false) * Math.PI / 180;
+      const c = Math.sin(d) * Math.sin(d2) + Math.cos(d) * Math.cos(d2) * Math.cos(a - a2);
+      const sep = Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI * 60;   //minutos de arco
+      if (sep < bd) { bd = sep; best = k; }
+    }
+    return bd <= 2 ? best : null;   //a menos de 2' de un sistema conocido
+  }
+  const retoList = () => TARGETS.filter(x => MODO_PRUEBA || x.listo);
+  let retoCur = null;  //objetivo mostrado (de la lista o cargado a mano)
+  const ov = { on: false, op: 0.9, br: 3, size: 1, rot: 0, dx: 0, dy: 0, move: false };
+
+  function sexa(s, hours) {
+    const t = String(s).trim();
+    if (/^[+-]?\d+(\.\d+)?$/.test(t)) return parseFloat(t);
+    const m = /^([+-]?)(\d+)[:\s]+(\d+)[:\s]+(\d+(?:\.\d+)?)$/.exec(t);
+    if (!m) return NaN;
+    const v = (+m[2] + m[3] / 60 + m[4] / 3600) * (hours ? 15 : 1);
+    return m[1] === "-" ? -v : v;
+  }
+  function cutoutUrl(T) {
+    const ra = sexa(T.ra, true), dec = sexa(T.dec, false), ps = (T.fov * 60 / 512).toFixed(3);
+    return "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=" + ra.toFixed(5) + "&dec=" + dec.toFixed(5) + "&layer=ls-dr10&pixscale=" + ps + "&size=512";
+  }
+  function viewerUrl(T) {
+    return "https://www.legacysurvey.org/viewer?ra=" + sexa(T.ra, true).toFixed(5) + "&dec=" + sexa(T.dec, false).toFixed(5) + "&layer=ls-dr10";
+  }
+  function isoWeek(d) {
+    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day);
+    const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return { y: t.getUTCFullYear(), w: Math.ceil(((t - y0) / 864e5 + 1) / 7) };
+  }
+  function weekTarget() {
+    const L = retoList(); if (!L.length) return null;
+    const k = isoWeek(new Date()); return L[(k.y * 53 + k.w) % L.length];
+  }
+  function fillRetoSel() {
+    const sel = $("retoSel"), wk = weekTarget();
+    sel.innerHTML = "";
+    for (const T of retoList()) {
+      const o = document.createElement("option");
+      o.value = T.id; o.textContent = (T === wk ? "★ " : "") + T.name[lang] + (MODO_PRUEBA && !T.listo ? " · " + t("retoUntested") : "");
+      sel.appendChild(o);
+    }
+    if (retoCur && retoCur.id !== "custom") sel.value = retoCur.id;
+    $("retoWeek").textContent = wk ? wk.name[lang] : "";
+  }
+  function renderReto() {
+    const T = retoCur; if (!T) return;
+    $("retoWhat").textContent = T.what ? T.what[lang] : "";
+    $("retoHint").textContent = T.hint ? t("retoHintLbl") + " " + T.hint[lang] : "";
+    const g = $("retoGzm");
+    if (MODO_PRUEBA && T.gzm) { g.textContent = t("retoGzm", T.gzm.mr, T.gzm.rmin, T.gzm.tmin); g.hidden = false; } else g.hidden = true;
+  }
+  function loadReto(T) {
+    retoCur = T;
+    $("retoErr").hidden = true;
+    const url = cutoutUrl(T);
+    $("retoImg").src = url; $("retoOverlay").src = url;
+    $("retoView").href = viewerUrl(T);
+    $("retoImg").alt = T.name ? T.name[lang] : "";
+    $("retoImg").style.visibility = "visible";
+    if (T.id !== "custom") $("retoSel").value = T.id;
+    renderReto(); placeOverlay();
+  }
+  function imgFailed() {
+    $("retoImg").style.visibility = "hidden";
+    const e = $("retoErr");
+    e.textContent = "";
+    e.append(t("retoErr") + " ");
+    const a = document.createElement("a"); a.href = retoCur ? viewerUrl(retoCur) : "https://www.legacysurvey.org/viewer"; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("retoErrLink");
+    e.append(a); e.hidden = false;
+  }
+  function openReto(open) {
+    $("retoCard").hidden = !open; $("retoOpen").setAttribute("aria-expanded", String(open));
+    if (open && !retoCur) { const T = weekTarget(); if (T) loadReto(T); }
+  }
+  //imagen real superpuesta: <img> sobre el canvas (no entra en capturas: el canvas no queda "contaminado")
+  function placeOverlay() {
+    const im = $("retoOverlay");
+    im.hidden = !ov.on || !retoCur;
+    if (im.hidden) return;
+    const r = sim.getBoundingClientRect(), base = 0.8 * Math.min(r.width, r.height);
+    im.style.width = Math.round(base * ov.size) + "px";
+    im.style.opacity = ov.op;
+    //el cielo de la imagen es casi negro: se aclara para que se vean las colas tenues
+    im.style.filter = "brightness(" + ov.br + ") contrast(1.15)";
+    im.style.transform = "translate(-50%, -50%) translate(" + ov.dx + "px, " + ov.dy + "px) rotate(" + ov.rot + "deg)";
+  }
+  function syncOvUI() {
+    $("ovOp").value = ov.op; $("ovOp_o").textContent = (+ov.op).toFixed(2);
+    $("ovSize").value = ov.size; $("ovSize_o").textContent = (+ov.size).toFixed(2);
+    $("ovRot").value = ov.rot; $("ovRot_o").textContent = ov.rot + "°";
+    $("ovBr").value = ov.br; $("ovBr_o").textContent = (+ov.br).toFixed(1);
+    $("ovMove").checked = ov.move;
+    sim.classList.toggle("ovmove", ov.on && ov.move);
+    $("retoOver").setAttribute("aria-pressed", String(ov.on));
+    $("retoOvCtl").hidden = !ov.on;
+  }
+  function setOverlay(on) {
+    ov.on = on; syncOvUI(); placeOverlay();
+    if (!on) return;
+    revealSim();
+    const im = $("retoOverlay");
+    if (im.complete && im.naturalWidth === 0) simToast(t("ovFail"), 7000);
+    else if (!im.complete) simToast(t("ovLoading"));
+  }
+
+  //enlace con los parametros: en el sitio publico apunta a si mismo; desde otros lugares, a GitHub Pages
+  function shareUrl() {
+    readParams();
+    const q = new URLSearchParams();
+    q.set("fr", P.fr); q.set("ft", P.ft); q.set("q", P.q);
+    q.set("xy1", P.xy1); q.set("xz1", P.xz1); q.set("xy2", P.xy2); q.set("xz2", P.xz2);
+    q.set("sep", P.sepKpc); q.set("n", P.npart);
+    q.set("t", Math.round(tAt(Math.min(frame, computed - 1))));
+    q.set("yaw", Math.round(cam.yaw)); q.set("pitch", Math.round(cam.pitch)); q.set("zoom", (+cam.zoom).toFixed(2));
+    if (retoCur && retoCur.id !== "custom") q.set("reto", retoCur.id);
+    const base = /github\.io$/.test(location.hostname) ? location.origin + location.pathname : PUBLIC_URL;
+    return base + "?" + q.toString();
+  }
+  async function doShare() {
+    const url = shareUrl(), row = $("retoLinkRow"), inp = $("retoLink"), msg = $("retoLinkMsg");
+    inp.value = url; row.hidden = false;
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(url); ok = true; } } catch (e) { ok = false; }
+    msg.textContent = ok ? t("retoCopied") : t("retoCopyHand");
+    inp.focus(); inp.select();
+  }
+  //lee ?fr=..&ft=..&reto=.. al cargar la pagina; devuelve el cuadro inicial si viene t
+  function applyUrlParams() {
+    let qs; try { qs = new URLSearchParams(location.search); } catch (e) { return null; }
+    const num = (k, lo, hi) => { if (!qs.has(k)) return null; const v = parseFloat(qs.get(k)); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : null; };
+    const p = Object.assign({}, P), map = { fr: [0, 1], ft: [0, 1], q: [0.1, 1], xy1: [0, 360], xz1: [0, 180], xy2: [0, 360], xz2: [0, 180] };
+    let any = false;
+    for (const k in map) { const v = num(k, map[k][0], map[k][1]); if (v != null) { p[k] = v; any = true; } }
+    const sp = num("sep", 10, 80); if (sp != null) { p.sepKpc = Math.round(sp); any = true; }
+    const n = num("n", 1000, 5000); if (n != null) { p.npart = n; any = true; }
+    if (any) setParams(p);
+    const yaw = num("yaw", -360, 360), pitch = num("pitch", -180, 180), zoom = num("zoom", 0.3, 8);
+    if (yaw != null) cam.yaw = yaw; if (pitch != null) cam.pitch = pitch; if (zoom != null) cam.zoom = zoom;
+    if (yaw != null || pitch != null) markView();
+    const id = qs.get("reto"), T = id && TARGETS.find(x => x.id === id);
+    if (T) { openReto(true); loadReto(T); fillRetoSel(); }
+    const tt = num("t", 0, PHYS.tmx);
+    return tt != null ? Math.round(tt / (PHYS.nout * DT * PHYS.tsim)) : null;
+  }
+
+  function initReto() {
+    const list = retoList();
+    if (!list.length && !MODO_PRUEBA) { $("reto").hidden = true; return; }
+    fillRetoSel();
+    $("retoCustom").hidden = !MODO_PRUEBA;
+    $("retoOpen").addEventListener("click", () => openReto($("retoCard").hidden));
+    $("retoSel").addEventListener("change", e => { const T = TARGETS.find(x => x.id === e.target.value); if (T) loadReto(T); });
+    $("retoImg").addEventListener("error", imgFailed);
+    $("retoOverlay").addEventListener("error", () => { if (ov.on) simToast(t("ovFail"), 7000); });
+    $("retoImg").addEventListener("load", () => { $("retoErr").hidden = true; });
+    $("retoOver").addEventListener("click", () => setOverlay(!ov.on));
+    $("retoShare").addEventListener("click", doShare);
+    for (const [id, key] of [["ovOp", "op"], ["ovBr", "br"], ["ovSize", "size"], ["ovRot", "rot"]]) {
+      $(id).addEventListener("input", e => { ov[key] = parseFloat(e.target.value); syncOvUI(); placeOverlay(); });
+    }
+    $("ovMove").addEventListener("change", e => { ov.move = e.target.checked; syncOvUI(); });
+    $("ovReset").addEventListener("click", () => { ov.dx = 0; ov.dy = 0; ov.rot = 0; ov.size = 1; ov.op = 0.9; ov.br = 3; syncOvUI(); placeOverlay(); });
+    $("cuLoad").addEventListener("click", () => {
+      const ra = $("cuRa").value, dec = $("cuDec").value, fov = parseFloat(($("cuFov").value || "4").replace(",", "."));
+      if (!isFinite(sexa(ra, true)) || !isFinite(sexa(dec, false)) || !(fov > 0 && fov <= 60)) { const e = $("retoErr"); e.textContent = t("retoBadCoords"); e.hidden = false; return; }
+      loadReto({ id: "custom", ra, dec, fov, name: { es: ra + " " + dec, en: ra + " " + dec } });
+      const k = knownNear(ra, dec), kn = $("cuKnown");
+      kn.textContent = k ? t("cuKnown", k.n) : t("cuUnknown"); kn.className = "retoknown " + (k ? "ok" : "warn"); kn.hidden = false;
+    });
+    if ("ResizeObserver" in window) new ResizeObserver(placeOverlay).observe(sim);
+    syncOvUI();
+  }
+
   //inicio: calcula el caso por defecto y queda en la primera cola de marea
   function start() {
     loadSaved(); renderSaved();
     applyLang(); applyColors(); refreshTexts();
     drawSky(); resizeChart(); resize();
     readParams(); showParamValues();
-    initialFrame = 60;
+    initReto();
+    const f0 = applyUrlParams();
+    initialFrame = f0 ?? 60;
     compute(false);
     if (store.get("galsim.welcome.v1") !== "1") openWelcome();
   }

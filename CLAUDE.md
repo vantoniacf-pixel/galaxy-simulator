@@ -12,6 +12,7 @@ Simulador interactivo de choques de galaxias (N-cuerpos restringido) que corre e
 - `index.html`: todo el simulador en un archivo (CSS, HTML, y dos `<script>`).
   - Primer script grande: **núcleo físico** (`PHYS`, `makeICs`, `stepOnce`, `orbitEnergy`). No depende del navegador; las pruebas lo extraen tal cual.
   - Segundo script: interfaz (textos ES/EN en `I18N`, colores en `PALS`, ejemplos en `PRESETS`, guardado en `localStorage`, dibujo en canvas, captura y grabación).
+  - Desafío de la semana: 12 sistemas reales en `TARGETS` (imagen de Legacy Surveys, descripción y pista; el sistema de la semana sale de la semana ISO). Con `MODO_PRUEBA = false` solo aparecen los que tienen `listo: true`. Superponer la imagen real sobre la simulación y compartir la recreación con un enlace (los parámetros van en la URL, `applyUrlParams`).
   - Bienvenida: 4 tarjetas (`<dialog id="welcome">`) que se abren solas la primera vez (`localStorage` `galsim.welcome.v1`) y con el botón "¿Qué estoy viendo?". Sus imágenes son WebP en base64, hechas con este mismo núcleo físico (disco aislado, Antena a 250 y 1100 Myr, anillo a 1950 Myr).
 - `pruebas/fisica.js`: pruebas de energía, velocidad de escape, orientación del disco, centro de masa, rotación del disco y pericentros de los ejemplos.
 - `referencia/`: `galmerg.f` y el generador de condiciones iniciales en Python (los códigos originales de la tesina).
@@ -51,7 +52,7 @@ Hecho: leapfrog, velocidad de escape suavizada, orden de rotaciones, a ∝ √M,
 2. Espesor del disco (hoy es plano).
 3. Fricción dinámica para que los halos se fusionen. Es lo que más limita el realismo: sin ella los halos pasan 3 o 4 veces y cada pasada dispersa más estrellas (caso por defecto: 1 %, 7 %, 14 % y 20 % de la galaxia 1 a más de 1.5 radios de disco en 0.6, 1.2, 2 y 3 Gyr).
 4. Interacción exacta entre dos esferas de Plummer extendidas (hoy es puntual suavizada).
-5. Interfaz: compartir configuraciones entre personas, modo guiado.
+5. Interfaz: galería donde la gente publique y compare sus recreaciones, comparación con los modelos de Galaxy Zoo: Mergers, modo guiado.
 
 ## Modo incrustado
 
